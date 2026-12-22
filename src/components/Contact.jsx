@@ -1,15 +1,23 @@
+import { useEffect, useState } from 'react'
 import { useLang } from '../lang'
+
+// The first one is used by the "Send email" button
+const EMAILS = ['goktugkocaturk@ieee.org', 'gkocaturk00@gmail.com']
 
 const text = {
   en: {
     title: 'Contact',
     intro: 'Get in touch.',
-    email: 'Email',
+    email: 'Send email',
+    copy: 'Copy',
+    copied: 'Copied',
   },
   tr: {
     title: 'İletişim',
     intro: 'Bana ulaş.',
-    email: 'E-posta',
+    email: 'E-posta gönder',
+    copy: 'Kopyala',
+    copied: 'Kopyalandı',
   },
 }
 
@@ -41,11 +49,36 @@ const MailIcon = () => (
 function Contact() {
   const { lang } = useLang()
   const t = text[lang]
+  const [copied, setCopied] = useState(null)
+
+  useEffect(() => {
+    if (!copied) return
+    const timer = setTimeout(() => setCopied(null), 2000)
+    return () => clearTimeout(timer)
+  }, [copied])
+
+  const copyEmail = async (email) => {
+    try {
+      await navigator.clipboard.writeText(email)
+      setCopied(email)
+    } catch {
+      // clipboard blocked: open the mail app instead
+      window.location.assign(`mailto:${email}`)
+    }
+  }
 
   return (
     <section id="contact">
       <h2>{t.title}</h2>
       <p>{t.intro}</p>
+      {EMAILS.map((email) => (
+        <button type="button" className="email-copy" key={email} onClick={() => copyEmail(email)}>
+          <span className="email-address">{email}</span>
+          <span className="email-action" aria-live="polite">
+            {copied === email ? t.copied : t.copy}
+          </span>
+        </button>
+      ))}
       <div className="contact-links">
         <a href="https://github.com/goktug01-dev" target="_blank" rel="noreferrer">
           <GitHubIcon />
@@ -56,7 +89,7 @@ function Contact() {
           <LinkedInIcon />
           <span lang="en">LinkedIn</span>
         </a>
-        <a href="mailto:goktugkocaturk@ieee.org">
+        <a href={`mailto:${EMAILS[0]}`}>
           <MailIcon />
           {t.email}
         </a>

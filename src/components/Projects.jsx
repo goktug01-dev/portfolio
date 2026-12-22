@@ -47,8 +47,8 @@ const projects = [
   {
     title: { en: 'IEEE İKÇÜ Hub', tr: 'IEEE İKÇÜ Hub' },
     text: {
-      en: "Our student branch's internal operations portal, built in TechOps. Members send petitions through role-based approval chains and get a document number anyone can verify online. It also handles meeting minutes, room booking and inventory, and runs on Firebase's free plan.",
-      tr: "Öğrenci kolumuzun TechOps'ta geliştirilen iç operasyon portalı. Üyeler dilekçelerini rol bazlı onay zincirinden geçirir ve herkesin çevrimiçi doğrulayabildiği bir evrak numarası alır. Toplantı tutanakları, oda rezervasyonu ve demirbaş takibi de burada; Firebase'in ücretsiz planında çalışıyor.",
+      en: "Our student branch's internal operations portal, built in TechOps, where I made a major contribution. Members send petitions through role-based approval chains and get a document number anyone can verify online. It also handles meeting minutes, room booking and inventory, and runs on Firebase's free plan.",
+      tr: "Öğrenci kolumuzun TechOps'ta geliştirilen ve büyük katkı verdiğim iç operasyon portalı. Üyeler dilekçelerini rol bazlı onay zincirinden geçirir ve herkesin çevrimiçi doğrulayabildiği bir evrak numarası alır. Toplantı tutanakları, oda rezervasyonu ve demirbaş takibi de burada; Firebase'in ücretsiz planında çalışıyor.",
     },
     stack: 'TypeScript, Firebase',
     link: 'https://github.com/goktug01-dev/ieee-hub',

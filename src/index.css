@@ -78,18 +78,13 @@ nav a:hover { background: var(--ink); color: var(--cream); }
   position: relative; z-index: 1;
   width: 100%; max-width: 1200px; margin: 0 auto;
   padding: 4rem 1.5rem;
-  display: grid; grid-template-columns: 1.5fr 1fr;
-  gap: 3rem; align-items: center;
-}
-.label {
-  display: inline-block; padding: 0.3rem 0.7rem;
-  background: var(--ink); color: var(--cream);
-  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  gap: 2.5rem; align-items: center;
 }
 #hero h1 {
-  font-size: clamp(3rem, 9vw, 7.5rem);
-  line-height: 0.9; letter-spacing: -0.02em;
-  margin: 1.2rem 0;
+  font-size: clamp(3rem, 9vw, 8.2rem);
+  line-height: 0.92; letter-spacing: -0.02em;
+  margin: 0 0 1.8rem;
 }
 .hero-desc {
   max-width: 520px; font-size: 1.05rem; margin-bottom: 2rem;
@@ -106,13 +101,11 @@ nav a:hover { background: var(--ink); color: var(--cream); }
 
 .hero-photo {
   position: relative;
-  max-width: 380px; justify-self: center;
+  width: 100%; justify-self: end;
   border: 2px solid var(--ink);
   box-shadow: 12px 12px 0 var(--ink);
   background: var(--accent);
-  transform: rotate(2deg); transition: transform 0.3s;
 }
-.hero-photo:hover { transform: rotate(0deg); }
 .hero-photo img {
   width: 100%; display: block;
   aspect-ratio: 4 / 5; object-fit: cover; object-position: 75% center;
@@ -189,6 +182,22 @@ nav a:hover { background: var(--ink); color: var(--cream); }
 }
 
 /* Contact */
+.email-copy {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem;
+  margin-top: 1.8rem; background: none; border: 0; color: inherit;
+  font: inherit; text-align: left; cursor: pointer;
+}
+.email-address {
+  font-family: 'Archivo Black', Impact, sans-serif;
+  font-size: clamp(1.1rem, 5.2vw, 3.4rem); line-height: 1.2;
+  border-bottom: 4px solid var(--accent);
+}
+.email-action {
+  min-width: 7.6rem; padding: 0.4rem 0.8rem; text-align: center;
+  background: var(--ink); color: var(--cream); font-size: 0.85rem; font-weight: 700;
+}
+.email-copy:hover .email-action { background: var(--accent); color: var(--ink); }
+.email-copy:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; }
 .contact-links { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 2rem; }
 .contact-links a {
   display: inline-flex; align-items: center; gap: 0.7rem;
@@ -221,7 +230,8 @@ footer {
   .project.wide .card-img { order: 0; }
   .project h3, .project.wide h3 { font-size: 1.5rem; }
   .hero-content { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; padding: 3rem 1.25rem 4rem; }
-  .hero-photo { max-width: 280px; box-shadow: 8px 8px 0 var(--ink); }
+  #hero h1 { font-size: clamp(2.6rem, 14vw, 7rem); }
+  .hero-photo { max-width: 280px; justify-self: start; box-shadow: 8px 8px 0 var(--ink); }
   section { padding: 3.5rem 1.25rem; }
 }
 
