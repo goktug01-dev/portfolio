@@ -7,15 +7,18 @@ const text = {
       "I'm a first-year Computer Engineering student at İzmir Katip Çelebi University. I'm interested in embedded software and image processing, and I'm building my skills in C and ROS 2 by working on real projects with my teams.",
     highlights: [
       {
-        title: 'Vice Chair · IEEE İKÇÜ',
+        title: 'Vice Chair',
+        org: 'IEEE İKÇÜ',
         text: 'I serve on the Executive Board of the IEEE student branch at İzmir Katip Çelebi University.',
       },
       {
-        title: 'Intern · IEEE İKÇÜ TechOps',
+        title: 'Intern',
+        org: 'IEEE İKÇÜ TechOps',
         text: "I'm an intern in TechOps, the branch's technical operations and infrastructure department.",
       },
       {
-        title: 'Software Team · ROTA',
+        title: 'Software Team',
+        org: 'ROTA',
         text: "I'm on the ROTA team's software team in the TEKNOFEST Robotaxi (autonomous taxi) category, working with ROS 2.",
       },
       {
@@ -30,15 +33,18 @@ const text = {
       "İzmir Katip Çelebi Üniversitesi'nde Bilgisayar Mühendisliği birinci sınıf öğrencisiyim. Gömülü yazılım ve görüntü işlemeyle ilgileniyorum; ekiplerimle gerçek projelerde çalışarak C ve ROS 2 becerilerimi geliştiriyorum.",
     highlights: [
       {
-        title: 'Başkan Yardımcısı · IEEE İKÇÜ',
+        title: 'Başkan Yardımcısı',
+        org: 'IEEE İKÇÜ',
         text: "İzmir Katip Çelebi Üniversitesi IEEE Öğrenci Kolu'nun Yönetim Kurulu'nda görev alıyorum.",
       },
       {
-        title: 'Stajyer · IEEE İKÇÜ TechOps',
+        title: 'Stajyer',
+        org: 'IEEE İKÇÜ TechOps',
         text: "Kolun teknik operasyon ve altyapı birimi olan TechOps'ta stajyerim.",
       },
       {
-        title: 'Yazılım Ekibi · ROTA',
+        title: 'Yazılım Ekibi',
+        org: 'ROTA',
         text: 'ROTA takımının TEKNOFEST Robotaksi kategorisindeki yazılım ekibinde ROS 2 ile çalışıyorum.',
       },
       {
@@ -61,6 +67,7 @@ function About() {
         {t.highlights.map((item, i) => (
           <div className="card" key={i}>
             <h3>{item.title}</h3>
+            {item.org && <p className="card-org">{item.org}</p>}
             <p>{item.text}</p>
           </div>
         ))}

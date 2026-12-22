@@ -2,6 +2,7 @@ import { useMemo, useRef, useEffect } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 
 const SIZE = 70
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const SPACING = 0.12
 const PULSE_SPEED = 1.4 // units per second
 const PULSE_RANGE = 6 // a new pulse starts once the last one reaches the edge
@@ -33,7 +34,7 @@ function Terrain() {
   }, [])
 
   useFrame((state) => {
-    const t = state.clock.elapsedTime
+    const t = REDUCED ? 1 : state.clock.elapsedTime
     const pos = pointsRef.current.geometry.attributes.position
     const pulse = (t * PULSE_SPEED) % PULSE_RANGE
     for (let i = 0; i < pos.count; i++) {
@@ -51,7 +52,7 @@ function Terrain() {
   })
 
   return (
-    <points ref={pointsRef} position={[0, -0.8, 0.35]}>
+    <points ref={pointsRef} position={[0, -2.1, 0.35]}>
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
