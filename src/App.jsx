@@ -7,6 +7,7 @@ import About from './components/About'
 import Projects from './components/Projects'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import CursorCat from './components/CursorCat'
 
 function App() {
   const [lang, setLang] = useState(initialLang)
@@ -26,6 +27,7 @@ function App() {
       <Projects />
       <Contact />
       <Footer />
+      <CursorCat />
     </LangContext.Provider>
   )
 }

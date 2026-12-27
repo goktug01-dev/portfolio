@@ -1,5 +1,5 @@
 import PointCloud from './PointCloud'
-import photo from '../assets/profile.jpeg'
+import photo from '../assets/profile.webp'
 import { useLang } from '../lang'
 
 const text = {

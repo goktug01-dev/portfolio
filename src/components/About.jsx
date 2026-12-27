@@ -9,7 +9,7 @@ const text = {
       {
         title: 'Vice Chair',
         org: 'IEEE İKÇÜ',
-        text: 'I serve on the Executive Board of the IEEE student branch at İzmir Katip Çelebi University.',
+        text: 'I serve on the Executive Board of our IEEE student branch. As a team we organised Career Days with major companies and more than 1,000 attendees, a prompt competition and a seminar on algorithms.',
       },
       {
         title: 'Intern',
@@ -23,7 +23,7 @@ const text = {
       },
       {
         title: 'Interests',
-        text: 'Embedded software and image processing, built on a solid foundation in C.',
+        text: 'Embedded software and image processing, built on a solid foundation in C. I also want to carry my interest in simulation over to aviation, starting with FPV drones.',
       },
     ],
   },
@@ -35,7 +35,7 @@ const text = {
       {
         title: 'Başkan Yardımcısı',
         org: 'IEEE İKÇÜ',
-        text: "İzmir Katip Çelebi Üniversitesi IEEE Öğrenci Kolu'nun Yönetim Kurulu'nda görev alıyorum.",
+        text: "IEEE Öğrenci Kolumuzun Yönetim Kurulu'ndayım. Ekip olarak büyük firmaların katıldığı, 1000'den fazla kişinin geldiği Kariyer Günleri'ni, bir prompt yarışmasını ve algoritma seminerini düzenledik.",
       },
       {
         title: 'Stajyer',
@@ -49,7 +49,7 @@ const text = {
       },
       {
         title: 'İlgi Alanları',
-        text: 'Sağlam bir C temeli üzerine gömülü yazılım ve görüntü işleme.',
+        text: "Sağlam bir C temeli üzerine gömülü yazılım ve görüntü işleme. Simülasyona olan ilgimi FPV drone'larla havacılığa da taşımak istiyorum.",
       },
     ],
   },
