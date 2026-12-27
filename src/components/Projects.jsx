@@ -1,21 +1,10 @@
 import catiShot from '../assets/cati.webp'
-import hutbeShot from '../assets/hutbe.png'
+import hutbeShot from '../assets/hutbe.webp'
 import robustShot from '../assets/robustvision.webp'
 import ulgenShot from '../assets/ulgen.webp'
 import { useLang } from '../lang'
 
 const projects = [
-  {
-    title: { en: 'Çatı', tr: 'Çatı' },
-    text: {
-      en: 'A web app that keeps a competition team under one roof: deadlines, tasks, report sections, budget and meetings in one panel. Its team memory passes what older members learned on to the next season. It works offline and syncs when the connection is back.',
-      tr: 'Yarışma takımlarını tek çatı altında toplayan web uygulaması: teslim tarihleri, görevler, rapor bölümleri, bütçe ve toplantılar tek panelde. Takım hafızası, eski üyelerin öğrendiklerini sonraki sezona aktarıyor. İnternetsiz de çalışıyor, bağlantı gelince eşitleniyor.',
-    },
-    stack: 'TypeScript, Next.js, Supabase',
-    wide: true,
-    image: catiShot,
-    imageAlt: { en: 'Çatı competition calendar with upcoming deadlines', tr: 'Çatı yarışma takvimi ve yaklaşan teslimler' },
-  },
   {
     title: { en: 'ÜLGEN', tr: 'ÜLGEN' },
     text: {
@@ -23,6 +12,7 @@ const projects = [
       tr: "Tankeri İstanbul Boğazı'ndan geçiren yapay kaptan. EGETHON 2026 hackathonu için İKÇÜ IEEE CS ekibimizle yaptık. 371 gerçek geçişle eğitilen model rota ve hız öneriyor; güvenlik kalkanı sonraki 6 dakikayı simüle edip gemi karaya ya da başka bir gemiye fazla yaklaşırsa devreye giriyor.",
     },
     stack: 'Python, scikit-learn, WebGL',
+    wide: true,
     image: ulgenShot,
     imageAlt: { en: 'ÜLGEN 3D bridge view approaching a Bosphorus bridge', tr: 'ÜLGEN 3D köprüüstü görünümü, Boğaz köprüsüne yaklaşırken' },
   },
@@ -35,6 +25,16 @@ const projects = [
     stack: 'Python, OpenCV',
     image: robustShot,
     imageAlt: { en: 'RobustVision charts of lane detection score by condition', tr: 'RobustVision: koşullara göre şerit tespit skoru grafikleri' },
+  },
+  {
+    title: { en: 'Çatı', tr: 'Çatı' },
+    text: {
+      en: 'A web app that keeps a competition team under one roof: deadlines, tasks, report sections, budget and meetings in one panel. Its team memory passes what older members learned on to the next season. It works offline and syncs when the connection is back.',
+      tr: 'Yarışma takımlarını tek çatı altında toplayan web uygulaması: teslim tarihleri, görevler, rapor bölümleri, bütçe ve toplantılar tek panelde. Takım hafızası, eski üyelerin öğrendiklerini sonraki sezona aktarıyor. İnternetsiz de çalışıyor, bağlantı gelince eşitleniyor.',
+    },
+    stack: 'TypeScript, Next.js, Supabase',
+    image: catiShot,
+    imageAlt: { en: 'Çatı competition calendar with upcoming deadlines', tr: 'Çatı yarışma takvimi ve yaklaşan teslimler' },
   },
   {
     title: { en: 'TEKNOFEST Robotaxi · ROTA', tr: 'TEKNOFEST Robotaksi · ROTA' },
