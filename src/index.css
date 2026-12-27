@@ -238,3 +238,52 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
 }
+
+/* The cat that follows the mouse */
+.cat { position: fixed; top: 0; left: 0; width: 0; height: 0; z-index: 50; pointer-events: none; }
+.cat svg { position: absolute; left: -32px; top: -52px; overflow: visible; display: none; }
+.cat[data-pose='sit'] .sit, .cat[data-pose='run'] .run, .cat[data-pose='nap'] .nap { display: block; }
+.cat .run { animation: cat-hop 0.14s ease-in-out infinite alternate; }
+.cat .leg { animation: cat-legs 0.28s ease-in-out infinite alternate; }
+.cat .leg.b { animation-direction: alternate-reverse; }
+.cat .sit .tail { transform-origin: 41px 49px; animation: cat-tail 1.6s ease-in-out infinite alternate; }
+.cat .sit .eyes { transform-box: fill-box; transform-origin: center; animation: cat-blink 3.4s infinite; }
+.cat .nap { transform-origin: 32px 53px; animation: cat-breathe 1.8s ease-in-out infinite alternate; }
+.cat span { position: absolute; left: 18px; top: -40px; font-size: 13px; font-weight: 700; opacity: 0; }
+.cat[data-pose='nap'] span { animation: cat-zzz 2.4s infinite; }
+.cat[data-pose='nap'] span + span { animation-delay: 1.2s; }
+.on-cat { cursor: pointer; }
+.cat .happy, .cat[data-treat] .eyes { display: none; }
+.cat[data-treat] .happy { display: block; }
+.cat[data-treat='love'] .sit { transform-origin: 32px 53px; animation: cat-purr 0.3s ease-in-out infinite alternate; }
+.cat[data-treat='eat'] .fish { display: block; left: -19px; top: -29px; animation: cat-fish 2.4s ease-in both; }
+.cat[data-treat='eat'] .meat { animation: cat-bites 2.4s both; }
+.cat[data-treat='love'] .heart { display: block; left: -8px; top: -58px; opacity: 0; animation: cat-heart 1.2s ease-out both; }
+.cat[data-treat='love'] .heart:nth-last-child(2) { --drift: -20px; animation-delay: 0.25s; }
+.cat[data-treat='love'] .heart:nth-last-child(1) { --drift: 20px; animation-delay: 0.5s; }
+@keyframes cat-purr { to { transform: scale(1.05, 0.94); } }
+@keyframes cat-fish {
+  0% { opacity: 0; transform: translateY(-46px) rotate(-30deg); }
+  16% { opacity: 1; transform: none; }
+  80% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(24px) rotate(25deg); }
+}
+@keyframes cat-bites {
+  0%, 30% { clip-path: inset(-2px 0 -2px 0); }
+  31%, 45% { clip-path: inset(-2px 30% -2px 0); }
+  46%, 60% { clip-path: inset(-2px 62% -2px 0); }
+  61%, 100% { clip-path: inset(-2px 100% -2px 0); }
+}
+@keyframes cat-heart {
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--drift, 0), -34px) scale(1.15); }
+}
+@keyframes cat-hop { to { transform: translateY(-3px); } }
+@keyframes cat-legs { from { transform: rotate(-34deg); } to { transform: rotate(34deg); } }
+@keyframes cat-tail { from { transform: rotate(-7deg); } to { transform: rotate(12deg); } }
+@keyframes cat-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+@keyframes cat-breathe { to { transform: scaleY(1.05); } }
+@keyframes cat-zzz { 25% { opacity: 1; } 100% { opacity: 0; transform: translate(12px, -24px); } }
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .cat { display: none; }
+}
